@@ -2,23 +2,24 @@
 
 Search, install and publish React/shadcn components, themes and templates on
 [21st.dev](https://21st.dev) from any coding agent, via the `21st` CLI
-(`@21st-dev/cli`). Ships four focused skills: `21st-cli-use` (find & install),
+(`@21st-dev/cli`). Ships seven focused skills: `21st-cli-use` (find & install),
 `21st-ai` (generate & iterate), `21st-registry` (publish & manage), and
-`21st-design-sync` (publish a project's design as a theme).
+`21st-design-sync` (publish a project's design as a theme), plus
+`21st-ui-build`, `21st-ui-explore`, and `21st-ui-review`.
 
 ## Install
 
 Cross-agent, via [skills.sh](https://skills.sh) (70+ supported agents —
-Claude Code, Cursor, Codex, Windsurf, Cline, Copilot, Goose, and more):
+Claude Code, Cursor, Codex, Devin, Cline, Copilot, Goose, and more):
 
 ```bash
 npx skills add 21st-dev/skill
 ```
 
-Or install all three globally with the CLI:
+Or install the verified pack globally with the CLI:
 
 ```bash
-npx @21st-dev/cli install-skill
+npx @21st-dev/cli skills install --global
 ```
 
 (or fetch any one raw, e.g. `curl -fsSL https://21st.dev/api/skills/21st-cli-use
