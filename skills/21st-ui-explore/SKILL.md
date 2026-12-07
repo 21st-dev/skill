@@ -1,9 +1,16 @@
 ---
 name: 21st-ui-explore
-description: Explore and compare multiple meaningfully different UI directions grounded in the current project's design system and 21st inspiration. Use when the user wants options, variants, concepts, a redesign direction, visual experimentation, or is unsure how a new interface should look. Trigger for requests such as "show me three directions", "explore alternatives", "what could this page look like", or "generate variants". Do not use for a straightforward implementation with an already-selected direction.
+description: Explore and compare multiple meaningfully different UI directions grounded in the current project's design system and 21st inspiration. Use when the user wants options, variants, concepts, a redesign direction, visual experimentation, or is unsure how a new interface should look. Trigger for requests such as "show me three directions", "explore alternatives", "what could this page look like", or "generate variants". Do not use for a straightforward implementation with an already-selected direction, or to find and fetch a single component (use 21st-cli-use).
 ---
 
 # Explore grounded UI directions
+
+**Running 21st.** When the 21st MCP tools are connected (`search`,
+`get_component`, `get_theme`, `get_usage`), use them for search, code and
+account status: they need no install or login. For CLI steps, run
+`npx -y @21st-dev/cli <command>` when `21st` is not on PATH. Never skip a step
+only because the binary is missing. `init --design-context` and `review` work
+without signing in.
 
 Create real choices without abandoning the project's visual identity.
 

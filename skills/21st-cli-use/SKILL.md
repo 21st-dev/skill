@@ -1,17 +1,25 @@
 ---
 name: 21st-cli-use
 description: >-
-  Search, install and pull code from the 21st.dev catalog with the `21st` CLI
-  (`@21st-dev/cli`): find React/shadcn components, themes and templates, print a
-  component's code or a theme's CSS, install an item into the project, or
-  generate a new component with 21st AI. Use whenever the user says "search/find
-  a component/theme on 21st", "install our team's Button", "add @user/slug",
-  "pull that component's code", "найди компонент на 21st", "поставь наш компонент",
-  or wants to script catalog access from the shell/CI. Auto-activate when a
-  project has a `components.json` — search 21st before hand-writing UI.
+  Find one component, theme or template on 21st.dev and fetch its code or
+  install it, through the 21st MCP tools (`search`, `get_component`,
+  `get_theme`) or the `21st` CLI (`@21st-dev/cli`). Use whenever the user asks
+  to "find a pricing section on 21st", "get that component's code", "install
+  our team's Button", "add @user/slug", "найди компонент на 21st", "поставь наш
+  компонент", or wants to script catalog access from the shell or CI. This is
+  the skill for a single lookup or install; use 21st-ui-explore only when the
+  user wants several directions compared. Auto-activate when a project has a
+  `components.json`: search 21st before hand-writing UI.
 ---
 
 # 21st CLI — find, install & generate from the terminal
+
+**Running 21st.** When the 21st MCP tools are connected (`search`,
+`get_component`, `get_theme`, `get_usage`), use them for search, code and
+account status: they need no install or login. For CLI steps, run
+`npx -y @21st-dev/cli <command>` when `21st` is not on PATH. Never skip a step
+only because the binary is missing. `init --design-context` and `review` work
+without signing in.
 
 The `21st` CLI (`npx @21st-dev/cli`, bin `21st`) is the command-line surface for
 the 21st.dev catalog. Search first, install what fits, and only hand-write UI

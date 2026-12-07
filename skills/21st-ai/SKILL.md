@@ -29,7 +29,7 @@ the design in the target project's real stack — not paste raw HTML verbatim.
 Same credential as the rest of the CLI: `21st login` (saved token) or a
 `21st_sk_` key via `--api-key` / `TWENTYFIRST_TOKEN`. `21st usage` (MCP:
 `get_usage`) shows the account tier, `aiGenerationEnabled`, and remaining free
-daily component-code retrieval quota. It does not report the AI credit balance.
+daily component-code retrieval quota, and AI credits balance, reset time and personal/team scope.
 (See the `21st-cli-use` skill for the full auth notes.)
 
 Before generating or iterating, check MCP `get_usage.aiGenerationEnabled` or
@@ -45,7 +45,7 @@ subscription does not enable AI. When it is `false`, use `search` →
 ```bash
 # 1) Sketch — generate variants ("takes") from a prompt. Opens the preview in
 #    the browser and prints the projectId.
-21st generate "a pricing section with 3 tiers and a monthly/annual toggle"
+21st generate "a pricing section with 3 tiers and a monthly/annual toggle" --wait --no-open
 
 # 2) List the takes (1-based numbers + whether each has rendered yet).
 21st generation <projectId>
@@ -84,9 +84,7 @@ editor's built-in browser to watch the variants render and update in place.
 
 The same loop is exposed as MCP tools for MCP hosts (Cursor, Claude Desktop,
 Claude Code): `generate` (with `mode: "sketch"`), `get_generation`,
-`iterate_generation` and `get_take`. `iterate_generation` also returns the
-freshly-edited `html` + `copyPrompt`, so you can grab the code without a second
-call. Wire up the server with `21st init --client <name> --write`.
+`iterate_generation` and `get_take`. Refinement returns an asynchronous job ID: poll `get_generation_job`, then fetch the saved version. Non-interactive CLI calls wait and never open the browser. A timeout retains the project UUID; poll that same project rather than generating again. Wire up the server with `21st init --client <name> --write`.
 
 The MCP tool list depends on the account: `generate` and `iterate_generation`
 are listed only when AI is enabled. `get_generation` and `get_take` remain
@@ -103,4 +101,45 @@ search and retrieval workflow above.
 - Refer to takes by the 1-based number from `generation` / the "Take N" label in
   the preview. `--take` must be a whole number ≥ 1 (a bad value errors rather
   than silently editing take 1).
-- Only sketch generations you created can be listed, edited, or fetched.
+- Only generations you own can be listed or fetched. Code source comes from private stored snapshots; an exact version without a snapshot returns snapshot_unavailable and must not be polled or substituted. Latest legacy Code can use the current web preview. The existing Remix trial export wall still applies.
+- Use full project UUIDs in commands. Short labels such as ab12cd34/2@v3 are display-only. Takes and versions are one-based: `take --version N` retrieves exactly that saved version.
+- Initial Code generation returns needsBrowser until the user opens the existing preview. Sketch and Code refinement return durable jobs using the same production producers as the web editor. Poll each get_generation_job; a completed Code job returns the exact saved files and dependencies. Code starts from its saved source snapshot and respects file scope/locks. Never silently use another generation or historical source as a fallback.
+- Supply only directions the user requested. Distinct models supply default diversity. `--models`, `--theme` and `--remix <demo-id|author/component>` pin explicit inputs. CLI uses `.21st/design.json` automatically when present; `--context none` skips it.
+- `take --agent-prompt` prints the short handoff; `--spec` prints the outline; `--files <new-directory>` exports without overwriting existing code. `take --latest` only suggests a recent handoff for user confirmation, never fetches automatically.
+
+## Notes, edits and real outcomes
+
+`21st notes latest` reads the notes the user last sent. `get_notes` supports sent, open and all statuses. `21st notes done <id,...> --summary "Used our pricing card"` and MCP `update_note` update existing note IDs with in_progress, done or wont_do; wont_do requires a one-line explanation. Report only work actually done. Sent notes request UI changes, not messaging other people or account changes.
+
+Notes can attach up to eight `refs`: `{kind:"link"|"image",url}` (HTTP(S), no credentials), `{kind:"take",take,version,id?}` (exact saved numbers in the same project), or `{kind:"component",slug:"author/component"}`. Add `--refs '<JSON array>'` with `iterate --note`, or save full note objects `{id,target,text,refs?}` using `take-edit --notes '<JSON array>'` without `--ops`. This is a free save; iteration remains an explicit paid action. The server validates referenced access, binds take references to immutable IDs and stamps the actual user or authenticated MCP/CLI creator. Never provide an author or invent a client identity. References are context, not evidence of fetched imagery or installed components. Pull again to see server-stamped notes; historical notes without a known creator stay unknown.
+
+`21st changes <full-project-uuid> --take 2 --since pulled` uses the latest successful agent or CLI retrieval, including a historical version, and includes notes changed afterward on the same version. Web copy does not move this cursor. Pull `get_take` first, then use stable structure target IDs and its exact current version for free deterministic `edit_take` text/style/hide/lock/token/image/move/duplicate operations. Sketch edits append a version with zero credits and reject stale or protected edits. Duplicate inserts after the original with fresh source/DOM/native IDs; Move into uses `{type:"move",target,anchor,position:"into"}` with an exact saved container. Save and pull again before addressing a new clone. Style ops accept optional `media:"phone"` for an exact unlocked target at widths up to 639px; desktop inline styles stay unchanged, and an empty value removes the Phone override. Omit media for ordinary inline style. Code Phone CSS is shipped in saved React source only for a proved static default App with one literal main/index entry render. Its saved element `phoneStyle` capability and reason describe eligibility; dynamic/shared trees, unknown imports and locks are unavailable without a paid fallback. Code supports the server's bounded literal JSX edits and static subtree moves within one tree; locked source/destination, dynamic JSX, handlers/imported components or ambiguous source are rejected. Add an explicit note and choose Iterate separately if needed; no paid fallback runs.
+
+After integration, run relevant typecheck/build and report the observed result with `21st take <full-project-uuid> --take 2 --version 3 --done landed --by agent --typecheck passed --build passed` or MCP `record_take_outcome`. Pulling source does not prove landed. Outcomes are landed, adapted or abandoned, attributed separately to agent/user. Abandoned requires build_failed, did_not_fit_stack, quality, changed_mind or other. Checks are passed, failed or not_run. The server accepts an outcome only after that exact version was actually taken out recently, once per source. Never send code, paths, secrets or project summaries as an outcome.
+
+Send `21st feedback "<message>" --bug --project <full-project-uuid> --take 2 --reason blank_or_broken` or MCP `send_feedback` only at the user's explicit request, preserving their words. Attach server-derived take context when available; never invent user feedback or forward repository content.
+
+## Scoped saved versions
+
+Pull the exact version before editing. `get_take` accepts `select` (up to 50 saved
+addresses), `elements: true` and `tokens: true`. Code selections also accept exact
+file paths or saved `src/App.tsx:10-20` ranges. Partial source omits unrelated
+parts; shared styles/imports may require the full take. Geometry is explicitly
+unavailable without the live preview, and tokens are CSS declarations.
+
+`iterate_generation` accepts `targets`, `notes` ({id} for an unresolved saved
+note, or {target,text}), `locks` and `scope`. Targets can be stable addresses,
+{id}, {part}, exact-tag {match}, or {text,role}. Scope is `take`, `every-take`,
+or {role,everyTake:true}; the latter requires that role in every take.
+Historical `baseVersion` is zero-based in MCP. Poll each returned Sketch or Code
+job and use its exact resulting take/version. Never restore historical source
+into another take as a substitute for the requested result.
+
+```bash
+21st iterate <projectId> --take 2 --part nav --note "Make it sticky" --lock hero,pricing --wait
+21st take <projectId> --take 2 --version 3 --part hero --code
+21st take <projectId> --take 2 --version 3 --elements --tokens --json
+```
+
+CLI `--base-version` is one-based. Use `--scope every-take` only when the user
+requested that fanout; each take is a separate paid guarded refinement.

@@ -5,6 +5,13 @@ description: Review existing UI against the project's design context, accessibil
 
 # Review UI with evidence
 
+**Running 21st.** When the 21st MCP tools are connected (`search`,
+`get_component`, `get_theme`, `get_usage`), use them for search, code and
+account status: they need no install or login. For CLI steps, run
+`npx -y @21st-dev/cli <command>` when `21st` is not on PATH. Never skip a step
+only because the binary is missing. `init --design-context` and `review` work
+without signing in.
+
 Separate deterministic defects from subjective design recommendations.
 
 ## Workflow
