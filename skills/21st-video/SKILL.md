@@ -2,7 +2,7 @@
 name: 21st-video
 description: >-
   Create and edit a product, launch, demo, or social video from the current
-  project with 21st video MCP tools. Open the editable project alongside the
+  project with 21st video MCP tools (started through `create`). Open the editable project alongside the
   chat, apply small revision-aware edits, check rendered frames, offer visual
   variants, and export the result. Use when the user asks for a video, says
   "make a launch video for this repo", "edit this video", or points to a
@@ -29,10 +29,17 @@ draft. Keep claims grounded in the product. Respect project instructions and
 any restriction on browser or computer use. Reuse the user's running app;
 start a server only when authorized.
 
-Inspect the available `video_*` tools before starting. If they are absent,
-report that this connection does not offer video authoring. Use the existing
-`21st-cli-use` skill for finding and installing React components; video blocks
-use the separate video catalog.
+Over MCP the video starts with `create`: the 21st server lists `find`,
+`show`, `create`, `check` and `more`. `create {type: "video"}` returns the
+video tools' input schemas (the ops format); `create {type: "video", title,
+size, blocks}` runs `video_create_project`, `create {type: "video",
+projectId}` runs `video_get_doc` and `create {type: "video", projectId,
+baseRev, ops}` runs `video_apply_ops`. The other `video_*` tools (variants,
+assets, snapshots, exports) go through `more {tool: "video_export",
+arguments: {...}}`; `more {query: "video"}` lists them. If no video tools
+come back, report that this connection does not offer video authoring. Use the
+`21st` skill (`find`) for React components; video blocks use the separate video
+catalog.
 
 ## Create and open the project
 

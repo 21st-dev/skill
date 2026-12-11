@@ -3,10 +3,10 @@
 Search, install and publish React/shadcn components, themes and templates on
 [21st.dev](https://21st.dev) from any coding agent, via the `21st` CLI
 (`@21st-dev/cli`), and create editable product videos through the 21st MCP
-server. Ships nine focused skills: `21st-cli-use` (find & install),
-`21st-ai` (generate & iterate), `21st-registry` (publish & manage), and
-`21st-design-sync` (publish a project's design as a theme), plus
-`21st-ui-reference`, `21st-ui-build`, `21st-ui-explore`, `21st-ui-review`, and `21st-video`.
+server. Ships one default skill, `21st` (find, show, create and check UI), and four
+optional packs: `21st-registry` (publish & manage), `21st-design-sync`
+(publish a project's design as a theme), `21st-video` (editable product
+videos) and `21st-ai` (generate & iterate with hosted 21st AI).
 
 ## Install
 
@@ -23,8 +23,8 @@ Or install the verified pack globally with the CLI:
 npx @21st-dev/cli skills install --global
 ```
 
-(or fetch any one raw, e.g. `curl -fsSL https://21st.dev/api/skills/21st-cli-use
--o ~/.claude/skills/21st-cli-use/SKILL.md`).
+(or fetch any one raw, e.g. `curl -fsSL https://21st.dev/.well-known/skills/21st/SKILL.md
+-o ~/.claude/skills/21st/SKILL.md`).
 
 For Claude Code and Codex, these skills are also bundled together with the
 21st MCP server in one plugin — see
@@ -42,8 +42,9 @@ copies to delete.
 
 Teaches the agent the `21st` CLI and project workflows:
 
-- [`skills/21st-cli-use/SKILL.md`](./skills/21st-cli-use/SKILL.md) — `search`,
-  `get`, `theme`, `add` (install), bookmarks, teams, auth.
+- [`skills/21st/SKILL.md`](./skills/21st/SKILL.md) — the default: `find`,
+  `show`, `create`, `check` and `more`, references first, build in the project's own
+  language, review what changed.
 - [`skills/21st-ai/SKILL.md`](./skills/21st-ai/SKILL.md) — `generate`,
   `generation`, `iterate`, `take`: sketch, edit-in-place, and grab code.
 - [`skills/21st-registry/SKILL.md`](./skills/21st-registry/SKILL.md) — `publish`
@@ -55,7 +56,7 @@ Teaches the agent the `21st` CLI and project workflows:
   propose variants, and export with the connected 21st video MCP tools.
 
 Each is a live mirror of
-[21st.dev/api/skills/&lt;name&gt;](https://21st.dev/api/skills/21st-cli-use).
+[21st.dev/.well-known/skills/&lt;name&gt;/SKILL.md](https://21st.dev/.well-known/skills/21st/SKILL.md).
 
 Get a 21st API key at https://21st.dev/settings/api-keys, or run
 `npx @21st-dev/cli login`.

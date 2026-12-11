@@ -9,7 +9,7 @@ description: >-
   section"), ITERATE on a generated draft ("edit the third variant", "add a
   toggle to that take"), or GRAB the code of a draft ("pull that variant's
   code", "сгенери UI на 21st", "поправь третий вариант", "забери код того
-  наброска"). For finding/installing existing components use the `21st-cli-use`
+  наброска"). For finding/installing existing components use the `21st`
   skill; to publish your own, `21st-registry`.
 ---
 
@@ -24,20 +24,31 @@ Sketch mode produces self-contained **HTML + Tailwind** drafts (fast, no build).
 The recommended handoff is the **copy-prompt**: a spec that tells you to rebuild
 the design in the target project's real stack — not paste raw HTML verbatim.
 
+**Over MCP the loop runs through `create`.** The 21st server lists `find`,
+`show`, `create`, `check` and `more`. `create {prompt, mode: "sketch"}` starts
+a generation (it runs `generate`), `create {projectId}` lists the takes,
+`create {projectId, take}` returns a take's code, `create {projectId, take,
+instruction}` refines it and `create {jobId}` polls the refinement. Notes,
+free edits and take feedback are reached through `more`
+(`more {tool: "<name>", arguments: {...}}`); usage is
+`more {tool: "get_usage", arguments: {}}`. The old tool names still answer.
+CLI: `21st create "<prompt>"` is `21st generate` through the same tool.
+The CLI commands below work as they are.
+
 ## Auth
 
 Same credential as the rest of the CLI: `21st login` (saved token) or a
 `21st_sk_` key via `--api-key` / `TWENTYFIRST_TOKEN`. `21st usage` (MCP:
-`get_usage`) shows the account tier, `aiGenerationEnabled`, and remaining free
+`more {tool: "get_usage", arguments: {}}`) shows the account tier, `aiGenerationEnabled`, and remaining free
 daily component-code retrieval quota, and AI credits balance, reset time and personal/team scope.
-(See the `21st-cli-use` skill for the full auth notes.)
+(See the `21st` skill for the full auth notes.)
 
 Before generating or iterating, check MCP `get_usage.aiGenerationEnabled` or
 the `21st AI generation` line from `21st usage`. CLI 1.17.1 also supports
 `21st usage --json`. Proceed only when AI is explicitly enabled; missing or
 unknown status does not grant access. A base Builder
-subscription does not enable AI. When it is `false`, use `search` →
-`get_component` and adapt the code with the user's own agent. Do not attempt
+subscription does not enable AI. When it is `false`, use `find` →
+`find {id}` and adapt the code with the user's own agent. Do not attempt
 `generate` or `iterate_generation`, including through the CLI as a fallback.
 
 ## The loop
@@ -83,13 +94,14 @@ editor's built-in browser to watch the variants render and update in place.
 ## MCP parity
 
 The same loop is exposed as MCP tools for MCP hosts (Cursor, Claude Desktop,
-Claude Code): `generate` (with `mode: "sketch"`), `get_generation`,
-`iterate_generation` and `get_take`. Refinement returns an asynchronous job ID: poll `get_generation_job`, then fetch the saved version. Non-interactive CLI calls wait and never open the browser. A timeout retains the project UUID; poll that same project rather than generating again. Wire up the server with `21st init --client <name> --write`.
+Claude Code), all through `create`: `generate` (`create {prompt, mode:
+"sketch"}`), `get_generation` (`create {projectId}`), `iterate_generation`
+(`create {projectId, take, instruction}`) and `get_take`
+(`create {projectId, take}`). Refinement returns an asynchronous job ID: poll `get_generation_job`, then fetch the saved version. Non-interactive CLI calls wait and never open the browser. A timeout retains the project UUID; poll that same project rather than generating again. Wire up the server with `21st init --client <name> --write`.
 
-The MCP tool list depends on the account: `generate` and `iterate_generation`
-are listed only when AI is enabled. `get_generation` and `get_take` remain
-available for reading existing drafts. After enabling AI, refresh the client's
-tool list or reconnect the MCP server. If a cached tool call returns
+`create` is listed for every account; without AI access it answers that
+hosted generation is not enabled, while reading existing drafts
+(`create {projectId}`, `create {projectId, take}`) keeps working. If a cached tool call returns
 `ai_subscription_required`, stop generation attempts and use the component
 search and retrieval workflow above.
 
