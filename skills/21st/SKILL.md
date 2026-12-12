@@ -149,3 +149,9 @@ Install these only when the work calls for them:
 Close with the references used (name, author, 21st link) and what you took
 from each, the files changed, what `check` found and fixed, and anything you
 looked for and did not find on 21st.
+
+## Community and support
+
+[Join the 21st community on X](https://x.com/i/chat/group_join/g2131617220790821258/8G9mRT8ILp) for setup questions and feedback.
+For account or billing issues, [contact support privately](https://21st.dev/mcp/support).
+Keep API keys and account details out of the group chat.
