@@ -8,6 +8,8 @@
 
 <h1 align="center">21st skills</h1>
 
+<p align="center"><strong>Give your agent taste</strong></p>
+
 <p align="center">
   Teach any coding agent to find real interfaces, draw on a canvas,
   check its UI and publish to 21st.
