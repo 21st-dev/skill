@@ -1,22 +1,21 @@
 ---
 name: 21st
 description: >-
-  Use for `21st init` and setting up a local 21st project with its logo.
-  Find, show, create and check UI with 21st. Use before designing, building or
-  changing any screen, section or component in a web project: `find` searches
-  12k+ React/shadcn components, themes, templates, real landing-page sections
-  and logos and fetches code; `show` puts a few options in front of the user
-  to pick; `create` drafts new UI with 21st AI or starts an editable video;
-  `check` reviews UI code against one shared design rule set. Trigger for
-  "find a pricing section", "how do others do this", "show me options",
-  "build this page", "generate a hero with 21st AI", "make a launch video",
-  "review this UI", "add a logo", "найди компонент на 21st", "покажи
-  варианты", "сгенерируй", "проверь UI", or when a project has a
-  `components.json` and nobody has looked for a reference yet. `more` reaches
-  every other 21st tool (bookmarks, teams, publishing, usage).
+  Use for anything with 21st: find real UI with its code, show options to pick
+  from, draw screens and flows on a canvas the user can open and comment on,
+  check UI code, keep a project's Taste, and set a project up with `21st init`.
+  Use before designing, building or changing any screen, section or component
+  in a web or app project. `find` searches 12k+ React/shadcn components,
+  themes, templates, real landing-page sections and logos and fetches code;
+  `show` puts a few options in front of the user; `check` reviews UI code
+  against one shared design rule set. Trigger for "find a pricing section",
+  "how do others do this", "show me options", "draw this on a canvas", "show
+  me variants", "review this UI", "add a logo", "найди компонент на 21st",
+  "покажи варианты", "нарисуй на канвасе", "проверь UI", or when a project has
+  a `components.json` and nobody has looked for a reference yet.
 ---
 
-# 21st: find, show, create, check
+# 21st: find, show, draw, check
 
 Look before you build, let the user pick, and check what you wrote. Search
 21st before hand-writing UI; a close match is faster to adapt than to invent.
@@ -32,12 +31,25 @@ MCP setup (`--client`) and design context (`--design-context`) are separate.
    own square mark. Run `21st init --logo "public/icon.png" --json` with the
    actual workspace-relative path. If no clear choice exists, or the CLI
    rejects your candidate, run `21st init --json` for automatic detection.
+   Init links the folder to a project that exists: the one it has, or the
+   only one connected to its GitHub repository. Otherwise it stops and lists
+   the person's projects. Ask which one, then run
+   `21st init --project "NAME" --json`. Never make up a project. Add `--new`,
+   or run `21st projects create "NAME" --yes`, only after the person says yes
+   to a new project with that name.
 2. On repeat setup, run `21st init --json` to reuse the project, Taste and
    saved icon. Only replace the icon on request. Omit `--project` and
    `--root` to preserve the workspace binding.
 3. Verify `project`, `logo.source`, `logo.tile` and any `logoWarning`. If the
    icon is missing, keep the project and report that. Use the returned
    project for Inspiration and Iteration. Keep the assets local.
+4. If the result has `next`, setup can fill the project's Taste. Offer once,
+   in one sentence, to collect the app colors and the references attached in
+   this chat, and say nothing is saved until the person has looked. If they
+   decline, stop and never ask again. On a yes, run `21st taste skill` and
+   follow "Fill Taste after setup". Ask separately, once per run, before
+   opening any folder outside the chat attachments. Use plain words with the
+   person: no file names, tokens or commands.
 
 ## The tools
 
@@ -46,11 +58,10 @@ MCP setup (`--client`) and design context (`--design-context`) are separate.
 | `find {query}` | `21st find "<query>"` | One search across components, themes, templates, real landing-page sections from live product sites, logos, and project-aware inspiration. Returns thumbnails for you; the user sees nothing from `find`. |
 | `find {id}` | `21st get <id>`, `21st theme <id>` | Code for one result: a numeric id is a component, a uuid is a theme, `site/section` is a Sites section. This is the metered step. |
 | `show` | `21st show` | Puts a few options in front of the user and returns the one they pick: a gallery in apps that draw MCP Apps, a pick form where the app supports forms, a numbered list otherwise. Call it with your picks from all your searches, one kind per call: at most two calls a request, one for Sites sections, one for components, themes and templates. Sections of one site share a card. |
-| `create {prompt}` | `21st create "<prompt>"` | 21st AI drafts takes of a new component and returns a preview link. Uses the account's 21st AI credits; an account without AI gets told so. Then `create {projectId}` lists the takes, `create {projectId, take}` returns a take's code, `create {projectId, take, instruction}` refines it. |
-| `create {type: "video"}` | | Starts an editable video project: the first call returns the ops format, then `create {type: "video", title, size, blocks}` creates it and `create {type: "video", projectId, baseRev, ops}` edits it. |
 | `check {files}` | `21st check <paths>` | Reviews UI code against one shared rule set. Over MCP pass `{files: [{path, content}]}`; the CLI reads the files itself and runs offline. |
 | `more {query}` | `21st tools [query]` | Lists other 21st tools that match, with their input schemas. |
 | `more {tool, arguments}` | `21st use <tool> --args '<json>'` | Calls any other tool by name. |
+| `21st-create` tools | `21st create canvas`, `21st create page` | Canvases and pages. These come with `21st setup`, see "Show a design on a canvas". |
 
 When the 21st MCP tools are connected, use them: they need no install or
 login. Otherwise run the CLI with `npx -y @21st-dev/cli <command>` when `21st`
@@ -58,12 +69,11 @@ is not on PATH; never skip a step only because the binary is missing. Read
 each tool's input schema for its current filters and fields.
 
 Everything not in the list above is hidden but callable through `more`:
-bookmarks and lists, teams, usage, publishing, profile, take notes, video
-exports and assets. Older tool names (`search`, `get_component`, `get_theme`,
-`search_sites`, `get_site_section`, `search_logo`, `get_usage`, `generate`,
-`get_take`, `video_create_project` ...) still work
-the same way: `more {tool: "get_usage", arguments: {}}`. Older CLI commands
-still work too (`21st help all`).
+bookmarks and lists, teams, usage, publishing, profile, videos and assets. Older tool names (`search`, `get_component`, `get_theme`,
+`search_sites`, `get_site_section`, `search_logo`, `get_usage`,
+`video_create_project` ...) still work
+the same way: `more {tool: "get_usage", arguments: {}}`. `21st help all`
+lists every CLI command.
 
 ## Find references first
 
@@ -144,16 +154,60 @@ deterministic fixes only). Then:
 - Run the project's own checks, then `check` again to prove the fix. If
   nothing is proven wrong, say so and say what you inspected.
 
-## Create when nothing fits
+## Show before and after in the pull request
 
-When `find` has nothing close and the user wants 21st to make it, call
-`create {prompt}` (CLI `21st create "<prompt>"`). It needs 21st AI on the
-account and uses its credits; without it, `create` says so, and you build the
-alternatives yourself from `find` results. Share the preview link it returns,
-let the user pick a take, then get its code with `create {projectId, take}`
-and adapt it like any `find` result. Never start a second generation for the
-same request. The full generate and iterate loop is in the `21st-ai` skill;
-videos are in `21st-video`.
+When a pull request you open or update changes how the product looks, add a
+before and after of each changed screen. Use this only if `21st help all`
+lists `21st pr`, and only when the user asked for the pull request.
+
+1. Take the pictures from the running app, never from a mockup: the same
+   route, state, data, theme and window size on both sides. Shoot Before on
+   the base branch and After on yours. Use a separate `git worktree` for the
+   base so nothing in the user's checkout moves.
+2. Show the changed part with enough around it to recognize the screen. Pick
+   the few screens that matter: the description shows the first three and the
+   canvas holds the rest. Keep private data and real customer names out.
+3. Run `21st pr "Pricing · Plan card" before.png after.png`, repeating title,
+   before and after for more screens. Use `-` as the before of a new screen.
+   Without `--yes` it sends nothing and says who will be able to see it.
+4. Tell the user what will be visible, then add `--yes`. In a private
+   repository it adds only a link that needs a sign-in. Pass `--public` there
+   only when the user agrees that anyone with the link can see the pictures.
+5. After a push that changes the look, run it again with new pictures. It
+   updates the same block and canvas.
+
+The canvas links back to the pull request in its header. For a before and after
+you made with `canvas_publish`, pass `pull_request` with the full address once
+the pull request is open.
+
+If you can't run the base version, say so instead of passing off another
+picture as Before.
+
+## Show a design on a canvas
+
+When nothing in `find` fits, or the user should see a screen, a flow or a few
+variants before you build, draw them on a 21st canvas. You draw it; 21st keeps
+it at one link the user can open and comment on.
+
+1. Use the `21st-create` tools if they are in this chat, otherwise the `21st`
+   CLI. If neither is here, tell the user that `npx -y @21st-dev/cli@latest
+   setup` adds canvases and Taste to their coding agents, and run it after
+   they say yes. Its tools appear after the app reloads its plugins; until
+   then use the CLI it installed, `~/.config/21st/bin/21st`.
+2. Recall Taste first (`taste_recall`, or `21st taste recall --json`), look at
+   two or three references, and read the project's own components and tokens.
+3. Read the guide: `artifact_guide`, or
+   `21st create call artifact_guide --args '{"modules":["canvas"]}'`.
+4. Publish the screen as it is now beside two or three variants:
+   `canvas_publish`, or `21st create canvas <manifest.json> --json`. Say which
+   one you recommend and why in a sentence.
+5. Check it with `artifact_check`, or `21st create check <id>`, look at a
+   screenshot, fix what is wrong, then give the user the link once.
+
+Keep one subject at one link: publish again with its id for a new version. A
+signed-in person gets a 21st.dev link that anyone with it can open. If the
+work should stay on this computer, run `21st create sharing local` first.
+Build only what the user chose, and compare your build with the canvas.
 
 ## Account and metering
 
@@ -171,7 +225,6 @@ Install these only when the work calls for them:
   edit or unpublish them, manage the profile page.
 - `21st-design-sync`: publish the project's design tokens as a 21st theme.
 - `21st-video`: make and edit a product video beside the chat.
-- `21st-ai`: generate and iterate on UI with hosted 21st AI.
 
 ## Report
 
