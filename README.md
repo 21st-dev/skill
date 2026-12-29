@@ -84,7 +84,7 @@ Teaches the agent the `21st` CLI and project workflows.
 </p>
 
 - [`skills/21st/SKILL.md`](./skills/21st/SKILL.md): the default, `find`,
-  `show`, canvases, `check`, `taste_recall` and `more`: your Taste and references
+  `show`, canvases, `check`, `taste_recall`, `taste_learn` and `more`: your Taste and references
   first, build in the project's own language, review what changed.
 - [`skills/21st-registry/SKILL.md`](./skills/21st-registry/SKILL.md): `publish`
   / `publish-theme` / `publish-template` and `edit` / `delete`.
